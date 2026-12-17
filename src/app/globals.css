@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #ffffff;
+  --color-brand: #145338;
+  --color-brand-hover: #1b6b46;
+  --color-brand-soft: #eaf2ed;
+  --color-surface: #f6f7f8;
+  --color-ink: #111111;
+  --color-muted: #737373;
+  --color-line: #e5e5e5;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, monospace;
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: #fff; color: #111; font-family: var(--font-sans), system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+.font-serif { font-family: var(--font-serif); }
+
+/* Refined Myanmar display font — scoped strictly to the main Hero headline. */
+.font-mm-hero {
+  font-family: "Noto Sans Myanmar", var(--font-myanmar-hero), Padauk, var(--font-sans), system-ui, sans-serif;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+/* Keep all other Myanmar UI on the lightweight default sans-serif stack with clean spacing. */
+.language-mm { font-family: var(--font-sans), system-ui, -apple-system, sans-serif; }
+.mm-ui { font-style: normal; }
+.mm-ui h1, .mm-ui h2, .mm-ui h3, .mm-ui h4 { font-style: normal; font-weight: 400; line-height: 1.45; letter-spacing: 0; }
+.mm-ui h2 { font-size: clamp(1.6rem, 3.4vw, 3rem); }
+.mm-ui label { font-style: normal; font-weight: 400; }
+button { min-height: 44px; font-weight: 500; }
+button, a, select { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+::selection { background: #111; color: #fff; }
+:focus-visible { outline: 1px solid #111; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* Print only the POS receipt; everything else is hidden. */
+@media print {
+  @page { margin: 8mm; }
+  body * { visibility: hidden !important; }
+  #pos-receipt-print-area, #pos-receipt-print-area * { visibility: visible !important; }
+  #pos-receipt-print-area { display: block !important; position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 0; border: 0; }
+}
+
+/* Cart promotion progress bar */
+.cart-promo-track { background: #e5e5e5; }
+.cart-promo-fill { background: #111111; transition: width 320ms ease-out; }
